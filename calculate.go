@@ -1,14 +1,14 @@
-//go:build js && wasm
+//go:build wasm
 
 package main
 
 import (
 	"errors"
-	"go4.org/netipx"
 	"log"
 	"net/netip"
 	"strings"
-	"syscall/js"
+
+	"go4.org/netipx"
 )
 
 var (
@@ -65,30 +65,4 @@ func calculateAllowedPrefixes(allowedPrefixesStr, disallowedPrefixesStr string) 
 	}
 
 	return allowedIPsStr, nil
-}
-
-func calculateAllowedPrefixesJS() js.Func {
-	return js.FuncOf(func(this js.Value, args []js.Value) interface{} {
-		if len(args) != 2 {
-			return js.Error{}
-		}
-
-		allowedIPsStr, err := calculateAllowedPrefixes(args[0].String(), args[1].String())
-		if err != nil {
-			return map[string]interface{}{
-				"error": "Invalid IPv4 or IPv6 prefix provided.",
-			}
-		}
-
-		return map[string]interface{}{
-			"allowed_ips": allowedIPsStr,
-		}
-	})
-}
-
-func main() {
-	js.Global().Set("calculateAllowedIPs", calculateAllowedPrefixesJS())
-
-	c := make(chan struct{}, 0)
-	<-c
 }
