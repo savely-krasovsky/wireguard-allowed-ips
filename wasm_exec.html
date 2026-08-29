@@ -2,17 +2,19 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>Go wasm</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WireGuard AllowedIPs calculator</title>
+    <script src="./wasm_exec.js"></script>
+    <script type="module" src="./wireguard.js"></script>
 </head>
 <body>
-<script src="wasm_exec.js"></script>
-<script src="wireguard.js"></script>
-<form id=calculator><label for=allowed-ips>AllowedIPs:</label>
-    <input id=allowed-ips type=text>
-    <label for=disallowed-ips>DisallowedIPs:</label>
-    <input id=disallowed-ips type=text>
-    <input type=submit id=calculate-button value=Calculate>
-    <div hidden id=final-allowed-ips class=alert>AllowedIPs =</div>
+<form id="calculator">
+    <label for="allowed-ips">AllowedIPs:</label>
+    <input id="allowed-ips" type="text" value="0.0.0.0/0, ::/0" autocomplete="off">
+    <label for="disallowed-ips">DisallowedIPs:</label>
+    <input id="disallowed-ips" type="text" value="10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, fc00::/7, fe80::/10" autocomplete="off">
+    <button type="submit" id="calculate-button" disabled>Calculate</button>
+    <output hidden id="final-allowed-ips" class="alert" for="allowed-ips disallowed-ips"></output>
 </form>
 </body>
 </html>

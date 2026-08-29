@@ -1,5 +1,5 @@
-module git.sr.ht/~lord/wireguard-allowed-ips
+module github.com/savely-krasovsky/wireguard-allowed-ips
 
-go 1.20
+go 1.27.0
 
-require go4.org/netipx v0.0.0-20230303233057-f1b76eb4bb35
+require go4.org/netipx v0.0.0-20260823151212-3075585bcbeb
